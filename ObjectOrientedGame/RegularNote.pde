@@ -2,15 +2,16 @@ class RegularNote
 {
   PVector position;
   
-  float noteTimeHit, noteRadius;
+  float noteTimeHit, noteDiameter, noteVisibleTime;
   
   boolean noteHit;
   
-  RegularNote(PVector origin, float timeHit, float radius)
+  RegularNote(PVector origin, float timeHit, float visibleTime, float diameter)
   {
     position = origin;
     noteTimeHit = timeHit;
-    noteRadius = radius;
+    noteDiameter = diameter;
+    noteVisibleTime = visibleTime;
   }
   
   void Display()
@@ -22,20 +23,22 @@ class RegularNote
     
     if (noteTimeHit - timeline > 0)
     {
-      fill(150 - (noteTimeHit - timeline)*50.0);
+      tint(noteVisibleTime - (noteTimeHit - timeline)*noteVisibleTime/3);
+      
+      
+      image(normalNote_Off, position.x, position.y, noteDiameter, noteDiameter);
     }
     else
     {
-      fill(255,0,0);
-    }
+      tint(255);
       
-    noStroke();
-    circle(position.x, position.y, noteRadius);
+      image(normalNote_On, position.x, position.y, noteDiameter, noteDiameter);
+    }
   }
   
   void CheckHit()
   {
-    if (noteHit || timeline - mousePressTimeline > .1 || sqrt(pow(abs(mouseX - position.x),2) + pow(abs(mouseY - position.y),2)) > noteRadius)
+    if (noteHit || timeline - mousePressTimeline > .1 || sqrt(pow(abs(mouseX - position.x),2) + pow(abs(mouseY - position.y),2)) > noteDiameter/2)
     {
       return;
     }
