@@ -22,7 +22,7 @@ void setup()
   
   for (int i = 0; i < 4; i++)
   {
-    noteList.add(new RegularNote(new PVector(50 + i*100,200), 5 + i*.5, 150,  50));
+    noteList.add(new RegularNote(new PVector(20 + i*100,200), 5 + i*.5, 150,  50));
   }
   
   mainTrack.play();
@@ -39,7 +39,7 @@ void draw()
 {
   UpdateTimeline();
   
-  background(255);
+  background(30);
   
   for (RegularNote note : noteList)
   {
