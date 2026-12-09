@@ -46,6 +46,9 @@ void draw()
     note.CheckHit();
     note.Display();
   }
+  
+  stroke(255);
+  drawDottedLine(150 + sin(frameCount/64.0)*100,300,350,300  + sin(frameCount/20.0)*20, 2, sin(frameCount/50.0)*30 + 35, sin(frameCount/80.0)*10 + 15, -frameCount);
 }
 
 void mousePressed()
