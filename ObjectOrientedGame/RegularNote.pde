@@ -2,50 +2,65 @@ class RegularNote
 {
   PVector position;
   
-  float noteTimeHit, noteDiameter, noteVisibleTime;
+  float noteTimeHit, noteDiameter, noteHitTimeFrame, noteVisibleTime;
   
-  boolean noteHit;
+  int noteNum;
   
-  RegularNote(PVector origin, float timeHit, float visibleTime, float diameter)
+  boolean noteHit, noteFailed;
+  
+  RegularNote(PVector origin, float timeHit, float visibleTime, float hitTimeFrame, float diameter, int orderNum)
   {
     position = origin;
     noteTimeHit = timeHit;
     noteDiameter = diameter;
+    noteHitTimeFrame = hitTimeFrame;
     noteVisibleTime = visibleTime;
+    noteNum = orderNum;
   }
   
   void Display()
   {
-    if (noteTimeHit - timeline > 3 || noteHit)
+    if (noteTimeHit - timeline > noteVisibleTime || noteHit || noteFailed)
     {
       return;
     }
     
     if (noteTimeHit - timeline > 0)
     {
-      tint(noteVisibleTime - (noteTimeHit - timeline)*noteVisibleTime/3);
+      tint(180 - 80*(noteTimeHit - timeline)/noteVisibleTime);
       
+      float size = -25*pow(1 - (noteTimeHit - timeline)/noteVisibleTime - .2,2) + 1;
       
-      image(normalNote_Off, position.x, position.y, noteDiameter, noteDiameter);
+      if ((noteTimeHit - timeline)/noteVisibleTime < .8)
+      {
+        size = 1;
+      }
+      
+      image(normalNote_Off, position.x, position.y, noteDiameter*size, noteDiameter*size);
     }
     else
     {
-      tint(255);
-      
       image(normalNote_On, position.x, position.y, noteDiameter, noteDiameter);
     }
+    
+    tint(255);
   }
   
   void CheckHit()
   {
-    if (noteHit || timeline - mousePressTimeline > .1 || sqrt(pow(abs(mouseX - position.x),2) + pow(abs(mouseY - position.y),2)) > noteDiameter/2)
+    if (timeline - noteTimeHit > noteHitTimeFrame && !noteFailed)
+    {
+      noteFailed = true;
+      currentNote++;
+    }
+    
+    if (noteNum != currentNote || sqrt(pow(mouseX - position.x,2) + pow(mouseY - position.y,2)) > noteDiameter/2 || timeline - mousePressTimeline > .1 || noteTimeHit - timeline > 0 || noteFailed)
     {
       return;
     }
     
-    if (noteTimeHit - timeline < 0)
-    {
-      noteHit = true;
-    }
+    noteHit = true;
+    
+    currentNote++;
   }
 }

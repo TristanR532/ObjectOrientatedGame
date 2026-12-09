@@ -3,9 +3,13 @@ import processing.sound.*;
 float timeline = 0, previousTime = 0;
 float mousePressTimeline = 0;
 
+int currentNote = 0;
+
 ArrayList<RegularNote> noteList = new ArrayList<RegularNote>();
 
 PImage normalNote_Off, normalNote_On, arrow;
+
+Arrow globalArrow;
 
 SoundFile mainTrack;
 
@@ -17,13 +21,17 @@ void setup()
   
   mainTrack = new SoundFile(this, "Assets/ReachOutToTheTruth(Edit).wav");
   
+  imageMode(CENTER);
+  
   size(400,400);
   frameRate(60);
   
-  for (int i = 0; i < 4; i++)
+  for (int i = 0; i < regularNoteMap.length; i++)
   {
-    noteList.add(new RegularNote(new PVector(20 + i*100,200), 5 + i*.5, 150,  50));
+    noteList.add(new RegularNote(new PVector(regularNoteMap[i][1],regularNoteMap[i][2]), regularNoteMap[i][3], regularNoteMap[i][4], regularNoteMap[i][5], regularNoteMap[i][6], i));
   }
+  
+  globalArrow = new Arrow();
   
   mainTrack.play();
 }
@@ -39,7 +47,7 @@ void draw()
 {
   UpdateTimeline();
   
-  background(30);
+  background(200);
   
   for (RegularNote note : noteList)
   {
@@ -47,8 +55,8 @@ void draw()
     note.Display();
   }
   
-  stroke(255);
-  drawDottedLine(150 + sin(frameCount/64.0)*100,300,350,300  + sin(frameCount/20.0)*20, 2, sin(frameCount/50.0)*30 + 35, sin(frameCount/80.0)*10 + 15, -frameCount);
+  globalArrow.updatePosition();
+  globalArrow.drawArrow();
 }
 
 void mousePressed()

@@ -49,7 +49,7 @@ float returnRadianVector(PVector vector)
   {
     return 6.28 - radian; //Return the calculated radian value of the vectors rotation that is inverted
   }
-}//End returnDegreeVector
+}//End returnRadianVector
 
 /*
   drawDottedLine method
