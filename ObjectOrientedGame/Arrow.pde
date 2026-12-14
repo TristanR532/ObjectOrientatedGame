@@ -21,9 +21,9 @@ class Arrow
   
   void updatePosition()
   {
-    if (!arrowFly && regularNoteMap.length > currentNote+1)
+    if (!arrowFly && noteMap.length > currentNote+1)
     {
-      rotationDirection = new PVector(regularNoteMap[currentNote][1] - regularNoteMap[currentNote+1][1], -(regularNoteMap[currentNote][2] - regularNoteMap[currentNote+1][2]));
+      rotationDirection = new PVector(noteMap[currentNote][1] - noteMap[currentNote+1][1], -(noteMap[currentNote][2] - noteMap[currentNote+1][2]));
       currentRotation = -returnRadianVector(rotationDirection);
     }
     else
@@ -33,17 +33,17 @@ class Arrow
     
     if (arrowFly)
     {
-      previousOrigin.x = regularNoteMap[prevNote-1][1];
-      previousOrigin.x = regularNoteMap[prevNote-1][2];
+      previousOrigin.x = noteMap[prevNote-1][1];
+      previousOrigin.x = noteMap[prevNote-1][2];
       flyNoteTimeline = 0;
       
       arrowFly = false;
     }
     
-    currentDisplace.y = -regularNoteMap[currentNote][6]/2;
+    currentDisplace.y = -noteMap[currentNote][6]/2;
     
-    currentOrigin.x = regularNoteMap[currentNote][1];
-    currentOrigin.y = regularNoteMap[currentNote][2];
+    currentOrigin.x = noteMap[currentNote][1];
+    currentOrigin.y = noteMap[currentNote][2];
     
     if (currentNote != prevNote)
     {
@@ -55,7 +55,7 @@ class Arrow
   
   void drawArrow()
   {
-    if (regularNoteMap.length <= currentNote+1)
+    if (noteMap.length <= currentNote+1)
     {
       return;
     }

@@ -1,3 +1,12 @@
+/*
+  "Osu!" Inspired Object Oriented Game
+  
+  Written by Tristan Richardson
+  
+  A fun program that allows the user to play a game hevily inspired by "Osu!"
+*/
+
+//Import java sound library
 import processing.sound.*;
 
 float timeline = 0, previousTime = 0;
@@ -5,7 +14,8 @@ float mousePressTimeline = 0;
 
 int currentNote = 0;
 
-ArrayList<RegularNote> noteList = new ArrayList<RegularNote>();
+ArrayList<RegularNote> normalNoteList = new ArrayList<RegularNote>();
+ArrayList<DragNote> dragNoteList = new ArrayList<DragNote>();
 
 PImage normalNote_Off, normalNote_On, arrow;
 
@@ -23,12 +33,19 @@ void setup()
   
   imageMode(CENTER);
   
-  size(400,400);
+  size(1000,1000);
   frameRate(60);
   
-  for (int i = 0; i < regularNoteMap.length; i++)
+  for (int i = 0; i < noteMap.length; i++)
   {
-    noteList.add(new RegularNote(new PVector(regularNoteMap[i][1],regularNoteMap[i][2]), regularNoteMap[i][3], regularNoteMap[i][4], regularNoteMap[i][5], regularNoteMap[i][6], i));
+    if (noteMap[i][0] == 0)
+    {
+      normalNoteList.add(new RegularNote(new PVector(noteMap[i][1],noteMap[i][2]), noteMap[i][3], noteMap[i][4], noteMap[i][5], noteMap[i][6], i));
+    }
+    else
+    {
+      dragNoteList.add(new DragNote(new PVector(noteMap[i][1], noteMap[i][2]), new PVector(noteMap[i][3], noteMap[i][4]), new PVector(noteMap[i][5], noteMap[i][6]), new PVector(noteMap[i][7], noteMap[i][8]), noteMap[i][9]));
+    }
   }
   
   globalArrow = new Arrow();
@@ -49,9 +66,14 @@ void draw()
   
   background(200);
   
-  for (RegularNote note : noteList)
+  for (RegularNote note : normalNoteList)
   {
     note.CheckHit();
+    note.Display();
+  }
+  
+  for (DragNote note : dragNoteList)
+  {
     note.Display();
   }
   
