@@ -1,4 +1,4 @@
-//This is where the fun begins
+//This is where the fun begins :-)
 class DragNote
 {
   PVector noteOrigin_01, noteOrigin_02, noteControl_01, noteControl_02;
@@ -29,6 +29,9 @@ class DragNote
     image(normalNote_Off, noteOrigin_01.x, noteOrigin_01.y, noteDiameter, noteDiameter);
     image(normalNote_Off, noteOrigin_02.x, noteOrigin_02.y, noteDiameter, noteDiameter);
     
-    image(normalNote_On, noteOrigin_01.x, noteOrigin_01.y, noteDiameter, noteDiameter);
+    float xPosition = bezierPoint(noteOrigin_01.x, noteOrigin_01.x + noteControl_01.x, noteOrigin_02.x + noteControl_02.x, noteOrigin_02.x, .5*sin(frameCount/10.0)+.5);
+    float yPosition = bezierPoint(noteOrigin_01.y, noteOrigin_01.y + noteControl_01.y, noteOrigin_02.y + noteControl_02.y, noteOrigin_02.y, .5*sin(frameCount/10.0)+.5);
+    
+    image(normalNote_On, xPosition, yPosition, noteDiameter, noteDiameter);
   }
 }
