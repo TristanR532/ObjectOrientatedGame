@@ -20,15 +20,17 @@ class DragNote
   
   void Display()
   {
+    noFill();
     strokeWeight(noteDiameter);
+    stroke(255);
+    bezier(noteOrigin_01.x, noteOrigin_01.y, noteOrigin_01.x + noteControl_01.x, noteOrigin_01.y + noteControl_01.y, noteOrigin_02.x + noteControl_02.x, noteOrigin_02.y + noteControl_02.y, noteOrigin_02.x, noteOrigin_02.y);
+    
+    strokeWeight(noteDiameter - 15);
     stroke(0);
     bezier(noteOrigin_01.x, noteOrigin_01.y, noteOrigin_01.x + noteControl_01.x, noteOrigin_01.y + noteControl_01.y, noteOrigin_02.x + noteControl_02.x, noteOrigin_02.y + noteControl_02.y, noteOrigin_02.x, noteOrigin_02.y);
     
     noStroke();
-        
-    image(normalNote_Off, noteOrigin_01.x, noteOrigin_01.y, noteDiameter, noteDiameter);
-    image(normalNote_Off, noteOrigin_02.x, noteOrigin_02.y, noteDiameter, noteDiameter);
-    
+     
     float xPosition = bezierPoint(noteOrigin_01.x, noteOrigin_01.x + noteControl_01.x, noteOrigin_02.x + noteControl_02.x, noteOrigin_02.x, .5*sin(frameCount/10.0)+.5);
     float yPosition = bezierPoint(noteOrigin_01.y, noteOrigin_01.y + noteControl_01.y, noteOrigin_02.y + noteControl_02.y, noteOrigin_02.y, .5*sin(frameCount/10.0)+.5);
     
