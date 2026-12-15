@@ -9,7 +9,7 @@
 //Import java sound library
 import processing.sound.*;
 
-boolean gameActive = false;
+boolean gameActive, mouseHeld;
 
 float timeline = 0, previousTime = 0;
 float mousePressTimeline = 0;
@@ -53,7 +53,7 @@ void loadNotes()
     }
     else
     {
-      dragNoteList.add(new DragNote(new PVector(noteMap[i][1], noteMap[i][2]), new PVector(noteMap[i][3], noteMap[i][4]), new PVector(noteMap[i][5], noteMap[i][6]), new PVector(noteMap[i][7], noteMap[i][8]), noteMap[i][9]));
+      dragNoteList.add(new DragNote(new PVector(noteMap[i][1], noteMap[i][2]), new PVector(noteMap[i][3], noteMap[i][4]), new PVector(noteMap[i][5], noteMap[i][6]), new PVector(noteMap[i][7], noteMap[i][8]), noteMap[i][9], noteMap[i][10], noteMap[i][11], noteMap[i][12], noteMap[i][13], i));
     }
   }
 }
@@ -140,15 +140,22 @@ void draw()
     normalNoteList.get(i).CheckHit();
   }
   
+  //Go through array list checking each notes if they are hit
+  for (int i = 0; i < dragNoteList.size(); i++)
+  {
+    dragNoteList.get(i).CheckHit();
+  }
+  
   //Go in reverse so first notes get displayed above notes that shouldn't have priority
   for (int i = normalNoteList.size()-1; i >= 0; i--)
   {
     normalNoteList.get(i).Display();
   }
   
-  for (DragNote note : dragNoteList)
+  //Go in reverse so first notes get displayed above notes that shouldn't have priority
+  for (int i = dragNoteList.size()-1; i >= 0; i--)
   {
-    note.Display();
+    dragNoteList.get(i).Display();
   }
   
   globalArrow.drawArrow();
@@ -157,9 +164,11 @@ void draw()
 void mousePressed()
 {
   mousePressTimeline = timeline;
+  
+  mouseHeld = true;
 }
 
 void mouseReleased()
 {
-  
+  mouseHeld = false;
 }

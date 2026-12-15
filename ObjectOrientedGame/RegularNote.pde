@@ -52,24 +52,24 @@ class RegularNote
         size = 1;
       }
       
-      tint(255, -75 + size*50);
+      tint(255, -75 + size * 50);
       
-      image(normalNote_On, position.x, position.y, noteDiameter + 30/size, noteDiameter + 30/size);
+      image(normalNote_On, position.x, position.y, noteDiameter + 30 / size, noteDiameter + 30 / size);
       
-      tint(255, -100 + size*100);
-      image(outerRing, position.x, position.y, 45 + 160/size, 45 + 160/size);
+      tint(255, -100 + size * 100);
+      image(outerRing, position.x, position.y, 45 + 160 / size, 45 + 160 / size);
     }
     
     if (noteFailed && timeline - failTime < 1)
     {
       float timeSinceFail = timeline - failTime;
       
-      tint(120, 120 - timeSinceFail*120);
+      tint(120, 120 - timeSinceFail * 120);
       
       image(normalNote_On, position.x, position.y, noteDiameter, noteDiameter);
       
       textSize(40);
-      fill(0, 120 - timeSinceFail*190);
+      fill(0, 120 - timeSinceFail * 190);
       text(noteNum % 9 + 1, position.x - 10, position.y + 15);
     }
 
@@ -93,8 +93,8 @@ class RegularNote
 
       image(normalNote_On, position.x, position.y, noteDiameter*size, noteDiameter*size);
       
-      tint(255, 150 - time*150);
-      image(outerRing, position.x, position.y, 100 + time*300, 100 + time*300);
+      tint(255, 150 - time * 150);
+      image(outerRing, position.x, position.y, 100 + time * 300, 100 + time * 300);
       
       textSize(40*size);
       fill(255, 90 - 40*time);

@@ -59,7 +59,7 @@ class Arrow
       {
         pointArrowToNextPos();
       }
-      else if (timeLeft > timeFrame-.2)
+      else if (timeLeft > timeFrame - .2)
       {
         PVector direction = new PVector(noteMap[currentNote][1] - noteMap[currentNote - 1][1], noteMap[currentNote][2] - noteMap[currentNote - 1][2]);
         
@@ -73,7 +73,7 @@ class Arrow
             
         currentOrigin.lerp(direction, 1 + (timeFrame-.2-timeLeft)/.2);
       }
-      else if (noteMap.length-1 > currentNote)
+      else if (noteMap.length - 1 > currentNote)
       {
         currentOrigin.x = noteMap[currentNote][1];
         currentOrigin.y = noteMap[currentNote][2];
@@ -91,7 +91,7 @@ class Arrow
         arrowTransparency = 0;
       }
     }
-    else if (noteMap.length-1 > currentNote)
+    else if (noteMap.length - 1 > currentNote)
     {
       float timeFrame = noteMap[currentNote][3] - timeline;
       
