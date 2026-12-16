@@ -130,13 +130,18 @@ class RegularNote
       currentNote++;
     }
     
-    if (noteNum < currentNote || sqrt(pow(mouseX - position.x, 2) + pow(mouseY - position.y, 2)) > noteDiameter/2 || timeline - mousePressTimeline > .1 || noteTimeHit - timeline > 0)
+    if (clickedPastFrame || noteNum < currentNote || sqrt(pow(mouseX - position.x, 2) + pow(mouseY - position.y, 2)) > noteDiameter/2 || timeline - mousePressTimeline > .1 || noteTimeHit - timeline > 0)
     {
       return;
     }
 
     noteHit = true;
     hitTime = timeline;
+    
+    clickedPastFrame = true;
+    
+    click_01.rate(random(0,1)*.2 + .9);
+    click_01.play();
 
     currentNote++;
   }

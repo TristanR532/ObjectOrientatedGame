@@ -9,7 +9,7 @@
 //Import java sound library
 import processing.sound.*;
 
-boolean gameActive, mouseHeld;
+boolean gameActive, mouseHeld, clickedPastFrame;
 
 float timeline = 0, previousTime = 0;
 float mousePressTimeline = 0;
@@ -29,7 +29,7 @@ int bands = 512;
 float[] spectrum = new float[bands];
 FFT fft;
 
-SoundFile mainTrack;
+SoundFile mainTrack, click_01;
 
 void loadAssets()
 {
@@ -41,6 +41,9 @@ void loadAssets()
   outerRing = loadImage("Assets/OuterRing.png");
   
   mainTrack = new SoundFile(this, "Assets/ReachOutToTheTruth(Edit).wav");
+  
+  click_01 = new SoundFile(this, "Assets/Click_01.wav");
+  click_01.amp(0.2);
 }
 
 void loadNotes()
@@ -159,6 +162,13 @@ void draw()
   }
   
   globalArrow.drawArrow();
+  
+  if (clickedPastFrame)
+  {
+    mousePressTimeline = 0;
+    
+    clickedPastFrame = false;
+  }
 }
 
 void mousePressed()
