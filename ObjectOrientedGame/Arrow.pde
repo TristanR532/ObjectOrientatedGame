@@ -1,32 +1,34 @@
 class Arrow
 {
+  //Create PVectors for the arrows current origin, displace, rotation and previous origin
   PVector currentOrigin, currentDisplace, rotationDirection, previousOrigin;
   
+  //Create a float for the arrows current rotation and transparency
   float currentRotation, arrowTransparency;
   
+  //Create a variable for the previous note the arrow was on
   int prevNote = 0;
-  
-  boolean arrowFly;
   
   Arrow()
   {
+    //Initialize default values for the arrow
     currentOrigin = new PVector(0,0);
     currentDisplace = new PVector(0,-27);
     rotationDirection = new PVector(0,-1);
     previousOrigin = new PVector(0,0);
     currentRotation = 0;
-  }
+  }//End Arrow Constructor
   
   void pointArrowToNextPos()
   {
     currentOrigin.x = noteMap[currentNote][1];
     currentOrigin.y = noteMap[currentNote][2];
-      
+    
     rotationDirection.x = noteMap[currentNote+1][1] - currentOrigin.x;
     rotationDirection.y = noteMap[currentNote+1][2] - currentOrigin.y;
       
     rotationDirection.normalize();
-  }
+  }//End pointArrowToNextPos
   
   void pointArrowToNextPosPrev()
   {
@@ -37,7 +39,7 @@ class Arrow
     rotationDirection.y = noteMap[currentNote][2] - currentOrigin.y;
       
     rotationDirection.normalize();
-  }
+  }//End pointarrowToNextPosPrev
   
   void updatePosition()
   {
@@ -101,7 +103,7 @@ class Arrow
     }
     
     currentRotation = returnRadianVector(rotationDirection);
-  }
+  }//End updatePosition
   
   void drawArrow()
   {
@@ -115,5 +117,5 @@ class Arrow
     image(arrow, currentDisplace.x, currentDisplace.y - 40, 30,10);
     
     popMatrix();
-  }
-}
+  }//End drawArrow
+}//End Arrow

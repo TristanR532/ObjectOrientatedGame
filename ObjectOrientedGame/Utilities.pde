@@ -106,3 +106,16 @@ void drawDottedLine(float x1, float y1, float x2, float y2, float thickness, flo
   //Reset the stroke weight
   strokeWeight(1);
 }//End drawDottedLine
+
+/*
+  drawNoteText method
+  
+  Creates text that displays on notes
+*/
+void drawNoteText(float textSize, float colour, float opacity, float num, float textX, float textY)
+{
+  //Create text based on arguments
+  textSize(textSize);
+  fill(colour, opacity);
+  text((int) num, textX, textY);
+}//End drawNoteText

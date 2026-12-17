@@ -26,7 +26,7 @@ class DragNote
     noteAvailableTime = availableTime;
     
     noteNum = orderNum;
-  }
+  }//End DragNote constructor
   
   void CheckHit()
   {
@@ -41,6 +41,8 @@ class DragNote
       {
         noteFail = true;
         
+        currentNote++;
+        
         failTime = timeline;
       }
     
@@ -51,6 +53,8 @@ class DragNote
    
       noteHeld = true;
       noteStart = timeline;
+      
+      score += 500*((notePerfectEnd - noteStart) - (timeline - notePerfectEnd));
       
       click_01.rate(random(0,1)*.2 + .9);
       click_01.play();
@@ -67,6 +71,8 @@ class DragNote
         noteFail = true;
         noteHeld = false;
         
+        currentNote++;
+        
         failTime = timeline;
       }
       
@@ -74,13 +80,16 @@ class DragNote
       {
         noteHit = true;
         
+        currentNote++;
+        
         hitTime = timeline;
         
         click_01.play();
-        return;
+        
+        score += 500*(timeLength - (timeline - notePerfectEnd));
       }
     }
-  }
+  }//End CheckHit
   
   void DrawBacking(float visibility)
   {
@@ -98,7 +107,7 @@ class DragNote
       stroke(i*10+1, visibility);
       bezier(noteOrigin_01.x, noteOrigin_01.y, noteOrigin_01.x + noteControl_01.x, noteOrigin_01.y + noteControl_01.y, noteOrigin_02.x + noteControl_02.x, noteOrigin_02.y + noteControl_02.y, noteOrigin_02.x, noteOrigin_02.y);
     }
-  }
+  }//End DrawBacking
   
   void Display()
   {
@@ -164,9 +173,7 @@ class DragNote
       tint(255, 150 - time * 150);
       image(outerRing, noteOrigin_01.x, noteOrigin_01.y, 100 + time * 300, 100 + time * 300);
       
-      textSize(40*size);
-      fill(255, 90 - 40*time);
-      text(noteNum % 9 + 1, noteOrigin_01.x - 10, noteOrigin_01.y + 15);
+      drawNoteText(40*size, 255, 90 - 40*time, noteNum % 9 + 1, noteOrigin_01.x - 10, noteOrigin_01.y + 15);
     }
     else if (noteHeld)
     {
@@ -183,9 +190,7 @@ class DragNote
       
       image(normalNote_On, xPosition, yPosition, noteDiameter, noteDiameter);
       
-      textSize(40);
-      fill(255);
-      text(noteNum % 9 + 1, xPosition - 10, yPosition + 15);
+      drawNoteText(40, 255, 255, noteNum % 9 + 1, xPosition - 10, yPosition + 15);
     }
     else
     {
@@ -197,9 +202,17 @@ class DragNote
       
       image(normalNote_On, noteOrigin_01.x, noteOrigin_01.y, noteDiameter, noteDiameter);
       
-      textSize(40);
-      fill(255);
-      text(noteNum % 9 + 1, noteOrigin_01.x - 10, noteOrigin_01.y + 15);
+      drawNoteText(40, 255, 255, noteNum % 9 + 1, noteOrigin_01.x - 10, noteOrigin_01.y + 15);
     }
-  }
-}
+  }//End Display
+  
+  void resetNote()
+  {
+    noteHeld = false;
+    noteFail = false;
+    noteHit = false;
+    
+    hitTime = 0;
+    failTime = 0;
+  }//End resetNote
+}//End DragNote
